@@ -381,7 +381,7 @@ async def update_all():
                     c_status = f'{c["State"]["Status"] if "State" in c and "Status" in c["State"] else "No status"}'
                     
                     vllm_info.append({
-                        "ts": f'{datetime.now().strftime("%Y-%m-%d %H:%M:%S:%f")}',
+                        "ts": f'{datetime.now().strftime("%M:%S")}',
                         "name": c.get("Name", "nadaname"),
                         "uid": c.get("Id", "noid"),
                         "container_name": c.get("Name", "nadacontainername"),
@@ -451,7 +451,7 @@ async def update_all():
                     current_gpu_obj = {
                         f'id': f'{curr_gpu_i}',
                         f'{a_gpu["current_uuid"]}': f'{a_gpu["mem_util"]}',
-                        f'ts': f'{datetime.now().strftime("%Y-%m-%d %H:%M:%S")}'
+                        f'ts': f'{datetime.now().strftime("%M:%S")}'
                     }
                     res_gpu_arr.append(current_gpu_obj)
                     curr_gpu_i = curr_gpu_i + 1

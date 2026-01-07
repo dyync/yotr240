@@ -302,8 +302,8 @@ async def get_dataframes():
             
             rows.append({                                
                 "ts": gpu_info.get("ts", "0"),
-                "name": gpu_info.get("name", "0"),
                 "mem_util": gpu_info.get("mem_util", "0"),
+                "name": gpu_info.get("name", "0"),
                 "timestamp": entry.get("timestamp", "0"),
                 "fan_speed": gpu_info.get("fan_speed", "0"),
                 "temperature": gpu_info.get("temperature", "0"),
@@ -2884,7 +2884,20 @@ def create_app():
         
         
         with gr.Tabs() as fun_tabs:
-            with gr.TabItem("Text", id=0):
+
+
+            with gr.Accordion(("System Stats"), open=True) as acc_system_stats:
+                with gr.Accordion(("GPU information"), open=True) as acc_gpu_dataframe:
+                    gpu_dataframe = gr.Dataframe()
+                with gr.Accordion(("Disk information"), open=False) as acc_disk_dataframe:
+                    disk_dataframe = gr.Dataframe()
+                with gr.Accordion(("Pipeline information"), open=False, visible=False) as acc_vllm_dataframe:
+                    vllm_dataframe = gr.Dataframe()
+                with gr.Accordion(("fish information"), open=False, visible=False) as acc_fish_dataframe:
+                    fish_dataframe = gr.Dataframe()
+
+
+            with gr.TabItem("vLLM", id=0):
                 with gr.Row(visible=False) as row_vllm_prompt_output:
                     output_prompt = gr.Textbox(label="Prompt Output", lines=4, show_label=False)
                 with gr.Row() as row_vllm_prompt_input:
@@ -3188,15 +3201,7 @@ def create_app():
         )
 
 
-        with gr.Accordion(("System Stats"), open=True) as acc_system_stats:
-            with gr.Accordion(("GPU information"), open=True) as acc_gpu_dataframe:
-                gpu_dataframe = gr.Dataframe()
-            with gr.Accordion(("Disk information"), open=False) as acc_disk_dataframe:
-                disk_dataframe = gr.Dataframe()
-            with gr.Accordion(("Pipeline information"), open=False, visible=False) as acc_vllm_dataframe:
-                vllm_dataframe = gr.Dataframe()
-            with gr.Accordion(("fish information"), open=False, visible=False) as acc_fish_dataframe:
-                fish_dataframe = gr.Dataframe()
+
 
 
 
